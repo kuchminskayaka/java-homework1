@@ -4,17 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Park {
-    String parkName;
-    List<Attraction> attractionsList = new ArrayList<>();
+    private String parkName;
+    private List<Attraction> attractionsList = new ArrayList<>();
 
     public Park(String parkName) {
         this.parkName = parkName;
     }
 
-    class Attraction {
-        String attractionName;
-        String workingHours;
-        double cost;
+    private class Attraction {
+        private String attractionName;
+        private String workingHours;
+        private double cost;
 
         public Attraction(String attractionName, String workingHours, double cost) {
             this.attractionName = attractionName;
