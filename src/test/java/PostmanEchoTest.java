@@ -18,7 +18,7 @@ public class PostmanEchoTest {
     }
 
     @Test
-    public void testPost() {
+    public void testPostRawText() {
         given()
                 .baseUri("https://postman-echo.com")
                 .contentType("application/json")
@@ -28,6 +28,20 @@ public class PostmanEchoTest {
                 .then()
                 .statusCode(200)
                 .body("json.key", equalTo("value"));
+    }
+
+    @Test
+    public void testPostFormData() {
+        given()
+                .baseUri("https://postman-echo.com")
+                .multiPart("foo1", "bar1")
+                .multiPart("foo2", "bar2")
+                .when()
+                .post("/post")
+                .then()
+                .statusCode(200)
+                .body("form.foo1", equalTo("bar1"))
+                .body("form.foo2", equalTo("bar2"));
     }
 
     @Test
