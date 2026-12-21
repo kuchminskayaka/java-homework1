@@ -1,5 +1,8 @@
 import io.github.bonigarcia.wdm.WebDriverManager;
+import io.qameta.allure.Attachment;
 import org.openqa.selenium.By;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -80,12 +83,18 @@ public class MtsTest {
         paymentBlock.fillConnectionPhone("297777777");
         Thread.sleep(500);
         paymentBlock.fillConnectionSum("10");
-        Thread.sleep(500);
+        Thread.sleep(1000);
 
         WebElement cardBtn = driver.findElement(By.cssSelector("button[data-method='card']"));
         cardBtn.click();
 
-        paymentModal.switchToModal();
+        try {
+            paymentModal.switchToModal();
+        } catch (Exception e) {
+            System.out.println("Первая попытка не удалась, пробуем ещё раз...");
+            cardBtn.click();
+            paymentModal.switchToModal();
+        }
 
         Assert.assertTrue(paymentModal.getTotalAmount().contains("10.00 BYN"), "Сумма не отображается");
         Assert.assertTrue(paymentModal.getDescriptionText().contains("375297777777"), "Номер не отображается");
@@ -98,9 +107,16 @@ public class MtsTest {
         Assert.assertTrue(paymentModal.getCardBrandsCount() > 0, "Иконки платёжных систем не найдены");
         Assert.assertTrue(paymentModal.getPayButtonText().contains("10.00 BYN"), "Кнопка оплаты не содержит сумму");
 
+        takeScreenshot();
+
         paymentModal.switchToDefault();
 
         System.out.println("✅ Окно оплаты проверено");
+    }
+
+    @Attachment(value = "Скриншот окна оплаты", type = "image/png")
+    public byte[] takeScreenshot() {
+        return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
     }
 
     @AfterClass
