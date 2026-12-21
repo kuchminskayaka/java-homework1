@@ -1,32 +1,30 @@
-import org.junit.jupiter.api.Test;
+import org.testng.annotations.Test;
+import static org.testng.Assert.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-class ArithmeticOperationsTest {
+public class ArithmeticOperationsTest {
 
     @Test
-    void testAdd() {
-        assertEquals(5, ArithmeticOperations.add(2, 3));
+    public void testAdd() {
+        assertEquals(ArithmeticOperations.add(2, 3), 5);
     }
 
     @Test
-    void testSubtract() {
-        assertEquals(-1, ArithmeticOperations.subtract(2, 3));
+    public void testSubtract() {
+        assertEquals(ArithmeticOperations.subtract(2, 3), -1);
     }
 
     @Test
-    void testMultiply() {
-        assertEquals(6, ArithmeticOperations.multiply(2, 3));
+    public void testMultiply() {
+        assertEquals(ArithmeticOperations.multiply(2, 3), 6);
     }
 
     @Test
-    void testDivide() {
-        assertEquals(2.5, ArithmeticOperations.divide(5, 2), 0.001);
+    public void testDivide() {
+        assertEquals(ArithmeticOperations.divide(5, 2), 2.5, 0.001);
     }
 
-    @Test
-    void testDivideByZero() {
-        assertThrows(ArithmeticException.class, () -> ArithmeticOperations.divide(5, 0));
+    @Test(expectedExceptions = ArithmeticException.class)
+    public void testDivideByZero() {
+        ArithmeticOperations.divide(5, 0);
     }
 }

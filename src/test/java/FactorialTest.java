@@ -1,22 +1,20 @@
-import org.junit.jupiter.api.Test;
+import org.testng.annotations.Test;
+import static org.testng.Assert.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-class FactorialTest {
+public class FactorialTest {
 
     @Test
-    void testFactorialZero() {
-        assertEquals(1, Factorial.calculate(0));
+    public void testFactorialZero() {
+        assertEquals(Factorial.calculate(0), 1);
     }
 
     @Test
-    void testFactorialPositive() {
-        assertEquals(120, Factorial.calculate(5));
+    public void testFactorialPositive() {
+        assertEquals(Factorial.calculate(5), 120);
     }
 
-    @Test
-    void testFactorialNegative() {
-        assertThrows(IllegalArgumentException.class, () -> Factorial.calculate(-1));
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFactorialNegative() {
+        Factorial.calculate(-1);
     }
 }

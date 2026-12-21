@@ -1,17 +1,15 @@
-import org.junit.jupiter.api.Test;
+import org.testng.annotations.Test;
+import static org.testng.Assert.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-class TriangleAreaTest {
+public class TriangleAreaTest {
 
     @Test
-    void testArea() {
-        assertEquals(10.0, TriangleArea.calculate(5, 4), 0.001);
+    public void testArea() {
+        assertEquals(TriangleArea.calculate(5, 4), 10.0, 0.001);
     }
 
-    @Test
-    void testNegativeInput() {
-        assertThrows(IllegalArgumentException.class, () -> TriangleArea.calculate(-1, 5));
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testNegativeInput() {
+        TriangleArea.calculate(-1, 5);
     }
 }

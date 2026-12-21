@@ -1,21 +1,20 @@
-import org.junit.jupiter.api.Test;
+import org.testng.annotations.Test;
+import static org.testng.Assert.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-class NumberComparatorTest {
+public class NumberComparatorTest {
 
     @Test
-    void testGreater() {
-        assertEquals("greater", NumberComparator.compare(5, 3));
+    public void testGreater() {
+        assertEquals(NumberComparator.compare(5, 3), "greater");
     }
 
     @Test
-    void testLess() {
-        assertEquals("less", NumberComparator.compare(3, 5));
+    public void testLess() {
+        assertEquals(NumberComparator.compare(3, 5), "less");
     }
 
     @Test
-    void testEqual() {
-        assertEquals("equal", NumberComparator.compare(4, 4));
+    public void testEqual() {
+        assertEquals(NumberComparator.compare(4, 4), "equal");
     }
 }
